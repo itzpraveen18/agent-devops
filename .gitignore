@@ -1,0 +1,142 @@
+# ============================================================================
+# SENSITIVE & CONFIDENTIAL — Claude Code / MCP
+# ============================================================================
+
+# Local settings contain AWS credentials, env vars, permissions
+.claude/settings.local.json
+.claude/agents/.claude/settings.local.json
+
+# MCP config has hardcoded local absolute paths (machine-specific)
+.mcp.json
+
+# Agent memory is ephemeral runtime state, not source code
+.claude/agent-memory/
+
+# Deploy log may contain resource ARNs, timestamps, account info
+.claude/deploy.log
+*.log
+
+# ============================================================================
+# SENSITIVE — AWS Credentials
+# ============================================================================
+
+.aws/
+.aws/credentials
+.aws/config
+
+# ============================================================================
+# SENSITIVE — Terraform State (contains resource IDs, secrets, account info)
+# ============================================================================
+
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/*.tfstate*
+terraform/tfplan
+
+# Terraform provider binaries (large, auto-downloaded)
+terraform/.terraform/
+.terraform/
+
+# Lock file is machine/OS specific
+terraform/.terraform.lock.hcl
+
+# ============================================================================
+# SENSITIVE — Credentials & Secrets (general)
+# ============================================================================
+
+# Environment variable files
+.env
+.env.local
+.env.*.local
+.envrc
+
+# SSH keys & certificates
+*.pem
+*.key
+*.ppk
+id_rsa
+id_ed25519
+*.crt
+*.p12
+*.pfx
+
+# API keys & tokens
+*.token
+*.secret
+secrets.json
+credentials.json
+
+# ============================================================================
+# OS FILES
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+
+# ============================================================================
+# IDE & EDITOR
+# ============================================================================
+
+.vscode/
+*.code-workspace
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.vim/
+
+# ============================================================================
+# BUILD ARTIFACTS & DEPENDENCIES
+# ============================================================================
+
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+.nyc_output/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# ============================================================================
+# TEMP FILES
+# ============================================================================
+
+*.tmp
+*.bak
+*.orig
+
+# ============================================================================
+# ALLOWED — Do NOT ignore these
+# ============================================================================
+
+!.github/
+!.github/**/*
+!terraform/*.tf
+!.gitignore
+!CLAUDE.md
+!README.md
+!.claude/settings.json
+!.claude/agents/*.md
+!.claude/hooks/
+!.claude/skills/

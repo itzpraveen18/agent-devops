@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToyLand - Kids Toys Online Shopping</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff9f0;
+      color: #333;
+    }
+
+    /* NAVBAR */
+    nav {
+      background: #ff6b35;
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .nav-logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .nav-logo span { color: #ffe135; }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 24px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #ffe135; }
+
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+
+    .nav-actions input {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      font-size: 0.9rem;
+      width: 200px;
+    }
+
+    .cart-btn {
+      background: #ffe135;
+      color: #333;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #ff6b35 0%, #ff9a5c 50%, #ffc85e 100%);
+      padding: 80px 40px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 16px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 32px;
+      opacity: 0.9;
+    }
+
+    .hero-btn {
+      background: #fff;
+      color: #ff6b35;
+      padding: 14px 36px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    .hero-btn:hover { transform: scale(1.05); }
+
+    .hero-emoji { font-size: 4rem; margin-bottom: 16px; }
+
+    /* BANNER STRIP */
+    .banner-strip {
+      background: #ffe135;
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    /* CATEGORIES */
+    .section { padding: 60px 40px; }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 40px;
+      color: #ff6b35;
+    }
+
+    .categories {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .category-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      width: 150px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .category-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .category-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .category-card p { font-weight: 600; font-size: 0.9rem; }
+
+    /* PRODUCTS */
+    .products-section { background: #fff5ee; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover { transform: translateY(-4px); }
+
+    .product-img {
+      background: linear-gradient(135deg, #f0f8ff, #e8f4fd);
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .product-info { padding: 16px; }
+
+    .product-badge {
+      background: #ff6b35;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .product-age {
+      font-size: 0.8rem;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #ff6b35;
+    }
+
+    .product-price .original {
+      font-size: 0.85rem;
+      color: #aaa;
+      text-decoration: line-through;
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    .add-to-cart {
+      width: 100%;
+      background: #ff6b35;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background 0.2s;
+    }
+
+    .add-to-cart:hover { background: #e55a25; }
+
+    .stars { color: #ffc107; font-size: 0.85rem; margin-bottom: 6px; }
+
+    /* DEALS */
+    .deals-section { background: #fff; }
+
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .deal-card {
+      background: linear-gradient(135deg, #ff6b35, #ff9a5c);
+      border-radius: 16px;
+      padding: 28px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .deal-emoji { font-size: 4rem; }
+
+    .deal-info h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+    .deal-info p { opacity: 0.9; font-size: 0.9rem; margin-bottom: 12px; }
+
+    .deal-btn {
+      background: #fff;
+      color: #ff6b35;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* AGE FILTER */
+    .age-filters {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .age-btn {
+      background: #fff;
+      border: 2px solid #ff6b35;
+      color: #ff6b35;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .age-btn:hover, .age-btn.active {
+      background: #ff6b35;
+      color: #fff;
+    }
+
+    /* TRUST BADGES */
+    .trust-section {
+      background: #ff6b35;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      color: #fff;
+      text-align: center;
+    }
+
+    .trust-item i { font-size: 2rem; margin-bottom: 8px; }
+    .trust-item p { font-weight: 700; font-size: 0.95rem; }
+    .trust-item span { font-size: 0.8rem; opacity: 0.85; }
+
+    /* NEWSLETTER */
+    .newsletter {
+      background: #fff9f0;
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .newsletter h2 { font-size: 1.8rem; font-weight: 800; color: #ff6b35; margin-bottom: 10px; }
+    .newsletter p { color: #666; margin-bottom: 24px; }
+
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      padding: 12px 20px;
+      border-radius: 24px;
+      border: 2px solid #ff6b35;
+      outline: none;
+      font-size: 0.95rem;
+      width: 280px;
+    }
+
+    .newsletter-form button {
+      background: #ff6b35;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 24px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #222;
+      color: #ccc;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 32px;
+    }
+
+    footer h4 { color: #fff; font-size: 1rem; margin-bottom: 14px; }
+    footer a { color: #aaa; text-decoration: none; display: block; margin-bottom: 8px; font-size: 0.9rem; }
+    footer a:hover { color: #ff6b35; }
+
+    .footer-logo { font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .footer-logo span { color: #ffe135; }
+    .footer-bottom {
+      background: #111;
+      text-align: center;
+      padding: 16px;
+      color: #666;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .trust-section { gap: 30px; }
+      nav { padding: 12px 20px; }
+      .nav-links { display: none; }
+      .section { padding: 40px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BANNER -->
+  <div class="banner-strip">
+    🎉 FREE SHIPPING on orders above $49 &nbsp;|&nbsp; Use code <strong>TOYLAND20</strong> for 20% off &nbsp;|&nbsp; 🚚 Delivered in 2-3 days
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">Toy<span>Land</span> 🧸</div>
+    <div class="nav-links">
+      <a href="#categories">Categories</a>
+      <a href="#products">Shop All</a>
+      <a href="#deals">Deals</a>
+      <a href="#about">About</a>
+    </div>
+    <div class="nav-actions">
+      <input type="text" placeholder="Search toys..." />
+      <button class="cart-btn"><i class="fas fa-shopping-cart"></i> Cart (0)</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-emoji">🎠 🧸 🚀</div>
+    <h1>Where Play Comes Alive!</h1>
+    <p>Discover thousands of toys that spark imagination, creativity & joy</p>
+    <a href="#products" class="hero-btn">Shop Now &rarr;</a>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="categories">
+      <a class="category-card" href="#products">
+        <div class="icon">🚗</div>
+        <p>Cars & Vehicles</p>
+      </a>
+      <a class="category-card" href="#products">
+        <div class="icon">🧸</div>
+        <p>Soft Toys</p>
+      </a>
+      <a class="category-card" href="#products">
+        <div class="icon">🧩</div>
+        <p>Puzzles</p>
+      </a>
+      <a class="category-card" href="#products">
+        <div class="icon">🎮</div>
+        <p>Electronic</p>
+      </a>
+      <a class="category-card" href="#products">
+        <div class="icon">🎨</div>
+        <p>Art & Craft</p>
+      </a>
+      <a class="category-card" href="#products">
+        <div class="icon">🦸</div>
+        <p>Action Figures</p>
+      </a>
+      <a class="category-card" href="#products">
+        <div class="icon">🏠</div>
+        <p>Dollhouses</p>
+      </a>
+      <a class="category-card" href="#products">
+        <div class="icon">🔬</div>
+        <p>STEM Toys</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section products-section" id="products">
+    <h2 class="section-title">Best Sellers</h2>
+
+    <!-- Age Filters -->
+    <div class="age-filters">
+      <button class="age-btn active">All Ages</button>
+      <button class="age-btn">0–2 Years</button>
+      <button class="age-btn">3–5 Years</button>
+      <button class="age-btn">6–8 Years</button>
+      <button class="age-btn">9–12 Years</button>
+      <button class="age-btn">12+ Years</button>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img">🚗</div>
+        <div class="product-info">
+          <span class="product-badge">Best Seller</span>
+          <div class="product-name">Remote Control Race Car</div>
+          <div class="stars">★★★★★ <span style="color:#666">(284)</span></div>
+          <div class="product-age">Ages 6–12</div>
+          <div class="product-price">$29.99 <span class="original">$44.99</span></div>
+          <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">🧸</div>
+        <div class="product-info">
+          <span class="product-badge">New Arrival</span>
+          <div class="product-name">Giant Teddy Bear</div>
+          <div class="stars">★★★★☆ <span style="color:#666">(157)</span></div>
+          <div class="product-age">Ages 1+</div>
+          <div class="product-price">$34.99 <span class="original">$49.99</span></div>
+          <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">🧩</div>
+        <div class="product-info">
+          <span class="product-badge">Top Rated</span>
+          <div class="product-name">1000-Piece Puzzle Set</div>
+          <div class="stars">★★★★★ <span style="color:#666">(412)</span></div>
+          <div class="product-age">Ages 8+</div>
+          <div class="product-price">$19.99 <span class="original">$29.99</span></div>
+          <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">🚀</div>
+        <div class="product-info">
+          <span class="product-badge">STEM Pick</span>
+          <div class="product-name">Space Explorer Kit</div>
+          <div class="stars">★★★★★ <span style="color:#666">(89)</span></div>
+          <div class="product-age">Ages 7–12</div>
+          <div class="product-price">$49.99 <span class="original">$69.99</span></div>
+          <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">🎨</div>
+        <div class="product-info">
+          <span class="product-badge">Popular</span>
+          <div class="product-name">Deluxe Art & Craft Kit</div>
+          <div class="stars">★★★★☆ <span style="color:#666">(203)</span></div>
+          <div class="product-age">Ages 4+</div>
+          <div class="product-price">$24.99 <span class="original">$34.99</span></div>
+          <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">🦸</div>
+        <div class="product-info">
+          <span class="product-badge">Hot Deal</span>
+          <div class="product-name">Superhero Action Set</div>
+          <div class="stars">★★★★★ <span style="color:#666">(326)</span></div>
+          <div class="product-age">Ages 5–10</div>
+          <div class="product-price">$39.99 <span class="original">$59.99</span></div>
+          <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">🏠</div>
+        <div class="product-info">
+          <span class="product-badge">Girls Pick</span>
+          <div class="product-name">Dream Dollhouse</div>
+          <div class="stars">★★★★★ <span style="color:#666">(178)</span></div>
+          <div class="product-age">Ages 3–8</div>
+          <div class="product-price">$79.99 <span class="original">$109.99</span></div>
+          <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">🔬</div>
+        <div class="product-info">
+          <span class="product-badge">STEM Pick</span>
+          <div class="product-name">Junior Science Lab</div>
+          <div class="stars">★★★★☆ <span style="color:#666">(94)</span></div>
+          <div class="product-age">Ages 8–14</div>
+          <div class="product-price">$44.99 <span class="original">$64.99</span></div>
+          <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DEALS -->
+  <section class="section deals-section" id="deals">
+    <h2 class="section-title">Today's Hot Deals 🔥</h2>
+    <div class="deals-grid">
+      <div class="deal-card">
+        <div class="deal-emoji">🧱</div>
+        <div class="deal-info">
+          <h3>Building Blocks Bundle</h3>
+          <p>500-piece mega set — limited stock!</p>
+          <button class="deal-btn">Grab for $22.99</button>
+        </div>
+      </div>
+      <div class="deal-card" style="background: linear-gradient(135deg, #7b2ff7, #a855f7);">
+        <div class="deal-emoji">🎸</div>
+        <div class="deal-info">
+          <h3>Mini Music Starter Kit</h3>
+          <p>Drum + guitar + keyboard combo</p>
+          <button class="deal-btn">Grab for $34.99</button>
+        </div>
+      </div>
+      <div class="deal-card" style="background: linear-gradient(135deg, #059669, #10b981);">
+        <div class="deal-emoji">🌊</div>
+        <div class="deal-info">
+          <h3>Outdoor Water Play Set</h3>
+          <p>Perfect for summer fun in the yard</p>
+          <button class="deal-btn">Grab for $27.99</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BADGES -->
+  <div class="trust-section">
+    <div class="trust-item">
+      <i class="fas fa-shield-alt"></i>
+      <p>Safety Certified</p>
+      <span>All toys meet ASTM standards</span>
+    </div>
+    <div class="trust-item">
+      <i class="fas fa-shipping-fast"></i>
+      <p>Fast Delivery</p>
+      <span>2–3 business days</span>
+    </div>
+    <div class="trust-item">
+      <i class="fas fa-undo-alt"></i>
+      <p>Easy Returns</p>
+      <span>30-day hassle-free returns</span>
+    </div>
+    <div class="trust-item">
+      <i class="fas fa-lock"></i>
+      <p>Secure Checkout</p>
+      <span>256-bit SSL encryption</span>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <h2>Get Exclusive Toy Deals!</h2>
+    <p>Subscribe and be the first to know about new arrivals and special offers</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email address" />
+      <button>Subscribe 🎉</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-logo">Toy<span>Land</span> 🧸</div>
+      <p style="font-size:0.85rem; line-height:1.6;">Making childhood magical, one toy at a time. Safe, fun, and educational toys for every age.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="#">New Arrivals</a>
+      <a href="#">Best Sellers</a>
+      <a href="#">Deals & Offers</a>
+      <a href="#">Gift Cards</a>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="#">Action Figures</a>
+      <a href="#">STEM Toys</a>
+      <a href="#">Outdoor Toys</a>
+      <a href="#">Board Games</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#">Track Order</a>
+      <a href="#">Returns</a>
+      <a href="#">FAQ</a>
+      <a href="#">Contact Us</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    &copy; 2025 ToyLand. All rights reserved. | Made with ❤️ for kids everywhere
+  </div>
+
+</body>
+</html>
